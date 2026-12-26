@@ -249,11 +249,12 @@ def daily(prices: pd.DataFrame, quarterly_df: pd.DataFrame, manual_daily: pd.Dat
                  "trailing_div_yield", "forward_div_yield", "payout_ratio"]:
         yahoo, calc_col = _col(d, f"{name}_yahoo"), _col(d, f"{name}_calc")
         if name in ("price_sales", "price_book"):
-            # Yahoo mixes units for some stocks (Berkshire P/B 0.001 from Class A shares; TSMC and SAP P/B
-            # about 65 from book value in TWD/EUR against a USD price). Where Yahoo is more than 3 times off
-            # our own figure, ours is used.
-            off = (yahoo / calc_col > 3) | (yahoo / calc_col < 1 / 3) | (yahoo < 0.01)
-            yahoo = yahoo.where(~off)
+            # Yahoo divides a price in one currency by book value or sales in the reporting currency for
+            # stocks that report in another one (TSMC, SAP: P/B about 65 instead of 6–9), and counts
+            # Berkshire's book value per Class A share (P/B 0.001). Our own figure is used there.
+            if fx is not None and not fx.empty:
+                yahoo = yahoo.where(calc_col.isna())
+            yahoo = yahoo.where(~((yahoo >= 0) & (yahoo < 0.01)))
         d[name] = yahoo.combine_first(calc_col)
     for r in manual_daily.itertuples():
         d.loc[pd.Timestamp(r.date), r.metric] = r.value
