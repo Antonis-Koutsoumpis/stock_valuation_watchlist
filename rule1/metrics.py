@@ -230,7 +230,9 @@ def daily(prices: pd.DataFrame, quarterly_df: pd.DataFrame, manual_daily: pd.Dat
     ev = (d["market_cap"] + basis["total_debt"].fillna(0) + basis["minority_interest"].fillna(0)
           + basis["preferred_equity"].fillna(0) - basis["cash"].fillna(0))
     d["enterprise_value"] = ev.where(d["market_cap"].notna())
-    d["ebitda_ev"] = basis["ebitda_ttm"] / ev.where(ev > 0)
+    # EV far below market cap means cash nearly as large as the company (banks, brokers holding customer
+    # money): the ratio would explode, so it is left out there
+    d["ebitda_ev"] = basis["ebitda_ttm"] / ev.where(ev > 0.25 * d["market_cap"])
     d["fcf_yield"] = basis["fcf_ttm"] / d["market_cap"].where(d["market_cap"] > 0)
     for name in ["trailing_pe", "forward_pe", "peg_5y", "price_sales", "price_book",
                  "trailing_div_yield", "forward_div_yield", "payout_ratio"]:
