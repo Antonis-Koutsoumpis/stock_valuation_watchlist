@@ -405,3 +405,12 @@ def test_ebitda_ev_and_fcf_yield():
     assert d["enterprise_value"].iloc[-1] == 750
     assert d["ebitda_ev"].iloc[-1] == pytest.approx(100 / 750)
     assert d["fcf_yield"].iloc[-1] == pytest.approx(40 / 500)
+
+
+def test_shares_in_another_unit():
+    from rule1 import metrics
+    # Berkshire-like: shares outstanding counted in Class A (1 A = 1,500 B), EPS per B share
+    w = pd.DataFrame({"shares_outstanding": [1.4e6, 1.4e6], "diluted_shares": [2.1e9, np.nan]}, index=["2026Q2", "2026Q3"])
+    assert list(metrics._shares(w)) == [2.1e9, 2.1e9]
+    w = pd.DataFrame({"shares_outstanding": [100.0], "diluted_shares": [102.0]}, index=["2026Q3"])
+    assert metrics._shares(w).iloc[0] == 100.0

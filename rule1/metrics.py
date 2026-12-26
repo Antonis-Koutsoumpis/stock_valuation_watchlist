@@ -35,13 +35,24 @@ def _col(df, name):
     return df[name] if name in df else pd.Series(np.nan, index=df.index)
 
 
+def _shares(w: pd.DataFrame) -> pd.Series:
+    """Shares outstanding, in the same unit as EPS. Some companies count their shares in another
+    unit than the traded share: Berkshire in Class A shares (1 A = 1,500 B), TSMC in ordinary shares
+    (1 ADR = 5). Their diluted share count (from EPS) is in the traded unit, so where the two differ
+    more than 3 times, the diluted count is used."""
+    out, dil = _col(w, "shares_outstanding").astype(float), _col(w, "diluted_shares").astype(float)
+    ratio = (out / dil).ffill().bfill()
+    other_unit = (ratio > 3) | (ratio < 1 / 3)
+    return dil.ffill().where(other_unit, out).fillna(dil)
+
+
 def _derive(w: pd.DataFrame, flows: pd.DataFrame) -> pd.DataFrame:
     """Shared formulas. `flows` holds the 12-month flow values (TTM or fiscal year)."""
     out = pd.DataFrame(index=w.index)
     w, flows = w.astype(float), flows.astype(float)
     debt = _col(w, "total_debt").fillna(0.0)  # no debt reported -> no debt
     equity = _col(w, "equity")
-    shares = _col(w, "shares_outstanding").fillna(_col(w, "diluted_shares"))
+    shares = _shares(w)
     out["revenue"] = flows["revenue"]
     out["eps_diluted"] = flows["eps_diluted"]
     out["net_income"] = flows["net_income"]
@@ -108,7 +119,7 @@ def quarterly(statements: pd.DataFrame, manual: pd.DataFrame) -> pd.DataFrame:
               "ebitda"]:
         out[m] = _col(w, m)  # the quarter's own value
     for m in ["total_debt", "cash", "equity", "shares_outstanding", "minority_interest", "preferred_equity"]:
-        out[m] = _col(w, m)
+        out[m] = _shares(w) if m == "shares_outstanding" else _col(w, m)
         out = out.drop(columns=f"{m}_ttm", errors="ignore")
     out["bvps"] = out.pop("bvps_ttm")
     out["net_debt"] = out.pop("net_debt_ttm")
@@ -237,6 +248,8 @@ def daily(prices: pd.DataFrame, quarterly_df: pd.DataFrame, manual_daily: pd.Dat
     for name in ["trailing_pe", "forward_pe", "peg_5y", "price_sales", "price_book",
                  "trailing_div_yield", "forward_div_yield", "payout_ratio"]:
         yahoo, calc_col = _col(d, f"{name}_yahoo"), _col(d, f"{name}_calc")
+        if name in ("price_sales", "price_book"):  # Yahoo makes Berkshire's P/B 0.001 (Class A share count)
+            yahoo = yahoo.where(~(yahoo < 0.01))
         d[name] = yahoo.combine_first(calc_col)
     for r in manual_daily.itertuples():
         d.loc[pd.Timestamp(r.date), r.metric] = r.value
