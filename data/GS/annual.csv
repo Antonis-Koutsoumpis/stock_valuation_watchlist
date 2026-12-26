@@ -34,32 +34,34 @@ period,period_end,fiscal_label,metric,value,source,fetched_at
 2010,2010-12-31,FY2010 FY,shares_outstanding,507530772,sec,2026-12-26
 2010,2010-12-31,FY2010 FY,tax_provision,4538000000,sec,2026-12-26
 2010,2010-12-31,FY2010 FY,total_debt,2.60618e+11,sec,2026-12-26
-2011,2011-12-31,FY2011 FY,capex,1184000000,sec,2026-12-26
-2011,2011-12-31,FY2011 FY,cash,5.6008e+10,sec,2026-12-26
-2011,2011-12-31,FY2011 FY,depreciation,1865000000,sec,2026-12-26
-2011,2011-12-31,FY2011 FY,diluted_shares,556900000,sec,2026-12-26
-2011,2011-12-31,FY2011 FY,dividends_paid,2771000000,sec,2026-12-26
-2011,2011-12-31,FY2011 FY,eps_diluted,4.51,sec,2026-12-26
-2011,2011-12-31,FY2011 FY,equity,7.0379e+10,sec,2026-12-26
-2011,2011-12-31,FY2011 FY,net_income,4442000000,sec,2026-12-26
-2011,2011-12-31,FY2011 FY,preferred_equity,3100000000,sec,2026-12-26
-2011,2011-12-31,FY2011 FY,pretax_income,6169000000,sec,2026-12-26
-2011,2011-12-31,FY2011 FY,shares_outstanding,485467565,sec,2026-12-26
-2011,2011-12-31,FY2011 FY,tax_provision,1727000000,sec,2026-12-26
-2011,2011-12-31,FY2011 FY,total_debt,2.59947e+11,sec,2026-12-26
-2012,2012-12-31,FY2012 FY,capex,961000000,sec,2026-12-26
-2012,2012-12-31,FY2012 FY,cash,7.2669e+10,sec,2026-12-26
-2012,2012-12-31,FY2012 FY,depreciation,1738000000,sec,2026-12-26
-2012,2012-12-31,FY2012 FY,diluted_shares,516100000,sec,2026-12-26
-2012,2012-12-31,FY2012 FY,dividends_paid,1086000000,sec,2026-12-26
-2012,2012-12-31,FY2012 FY,eps_diluted,14.13,sec,2026-12-26
-2012,2012-12-31,FY2012 FY,equity,7.5716e+10,sec,2026-12-26
-2012,2012-12-31,FY2012 FY,net_income,7475000000,sec,2026-12-26
-2012,2012-12-31,FY2012 FY,preferred_equity,6200000000,sec,2026-12-26
-2012,2012-12-31,FY2012 FY,pretax_income,1.1207e+10,sec,2026-12-26
-2012,2012-12-31,FY2012 FY,shares_outstanding,465148387,sec,2026-12-26
-2012,2012-12-31,FY2012 FY,tax_provision,3732000000,sec,2026-12-26
-2012,2012-12-31,FY2012 FY,total_debt,2.43619e+11,sec,2026-12-26
+2011,2011-12-31,FY2013 FY,capex,1184000000,sec,2026-12-26
+2011,2011-12-31,FY2013 FY,cash,5.6008e+10,sec,2026-12-26
+2011,2011-12-31,FY2013 FY,depreciation,1865000000,sec,2026-12-26
+2011,2011-12-31,FY2013 FY,diluted_shares,556900000,sec,2026-12-26
+2011,2011-12-31,FY2013 FY,dividends_paid,2771000000,sec,2026-12-26
+2011,2011-12-31,FY2013 FY,eps_diluted,4.51,sec,2026-12-26
+2011,2011-12-31,FY2013 FY,equity,7.0379e+10,sec,2026-12-26
+2011,2011-12-31,FY2013 FY,net_income,4442000000,sec,2026-12-26
+2011,2011-12-31,FY2013 FY,preferred_equity,3100000000,sec,2026-12-26
+2011,2011-12-31,FY2013 FY,pretax_income,6169000000,sec,2026-12-26
+2011,2011-12-31,FY2013 FY,revenue,2.8811e+10,sec,2026-12-26
+2011,2011-12-31,FY2013 FY,shares_outstanding,485467565,sec,2026-12-26
+2011,2011-12-31,FY2013 FY,tax_provision,1727000000,sec,2026-12-26
+2011,2011-12-31,FY2013 FY,total_debt,2.59947e+11,sec,2026-12-26
+2012,2012-12-31,FY2013 FY,capex,961000000,sec,2026-12-26
+2012,2012-12-31,FY2013 FY,cash,7.2669e+10,sec,2026-12-26
+2012,2012-12-31,FY2013 FY,depreciation,1738000000,sec,2026-12-26
+2012,2012-12-31,FY2013 FY,diluted_shares,516100000,sec,2026-12-26
+2012,2012-12-31,FY2013 FY,dividends_paid,1086000000,sec,2026-12-26
+2012,2012-12-31,FY2013 FY,eps_diluted,14.13,sec,2026-12-26
+2012,2012-12-31,FY2013 FY,equity,7.5716e+10,sec,2026-12-26
+2012,2012-12-31,FY2013 FY,net_income,7475000000,sec,2026-12-26
+2012,2012-12-31,FY2013 FY,preferred_equity,6200000000,sec,2026-12-26
+2012,2012-12-31,FY2013 FY,pretax_income,1.1207e+10,sec,2026-12-26
+2012,2012-12-31,FY2013 FY,revenue,3.4163e+10,sec,2026-12-26
+2012,2012-12-31,FY2013 FY,shares_outstanding,465148387,sec,2026-12-26
+2012,2012-12-31,FY2013 FY,tax_provision,3732000000,sec,2026-12-26
+2012,2012-12-31,FY2013 FY,total_debt,2.43619e+11,sec,2026-12-26
 2013,2013-12-31,FY2013 FY,capex,706000000,sec,2026-12-26
 2013,2013-12-31,FY2013 FY,cash,7.8867e+10,sec,2026-12-26
 2013,2013-12-31,FY2013 FY,depreciation,1322000000,sec,2026-12-26
@@ -70,6 +72,7 @@ period,period_end,fiscal_label,metric,value,source,fetched_at
 2013,2013-12-31,FY2013 FY,net_income,8040000000,sec,2026-12-26
 2013,2013-12-31,FY2013 FY,preferred_equity,7200000000,sec,2026-12-26
 2013,2013-12-31,FY2013 FY,pretax_income,1.1737e+10,sec,2026-12-26
+2013,2013-12-31,FY2013 FY,revenue,3.4206e+10,sec,2026-12-26
 2013,2013-12-31,FY2013 FY,shares_outstanding,446359012,sec,2026-12-26
 2013,2013-12-31,FY2013 FY,tax_provision,3697000000,sec,2026-12-26
 2013,2013-12-31,FY2013 FY,total_debt,1.695e+11,sec,2026-12-26
@@ -83,6 +86,7 @@ period,period_end,fiscal_label,metric,value,source,fetched_at
 2014,2014-12-31,FY2014 FY,net_income,8477000000,sec,2026-12-26
 2014,2014-12-31,FY2014 FY,preferred_equity,9200000000,sec,2026-12-26
 2014,2014-12-31,FY2014 FY,pretax_income,1.2357e+10,sec,2026-12-26
+2014,2014-12-31,FY2014 FY,revenue,3.4528e+10,sec,2026-12-26
 2014,2014-12-31,FY2014 FY,shares_outstanding,430259102,sec,2026-12-26
 2014,2014-12-31,FY2014 FY,tax_provision,3880000000,sec,2026-12-26
 2014,2014-12-31,FY2014 FY,total_debt,2.3465e+11,sec,2026-12-26
@@ -96,6 +100,7 @@ period,period_end,fiscal_label,metric,value,source,fetched_at
 2015,2015-12-31,FY2015 FY,net_income,6083000000,sec,2026-12-26
 2015,2015-12-31,FY2015 FY,preferred_equity,1.12e+10,sec,2026-12-26
 2015,2015-12-31,FY2015 FY,pretax_income,8778000000,sec,2026-12-26
+2015,2015-12-31,FY2015 FY,revenue,3.382e+10,sec,2026-12-26
 2015,2015-12-31,FY2015 FY,shares_outstanding,419480736,sec,2026-12-26
 2015,2015-12-31,FY2015 FY,tax_provision,2695000000,sec,2026-12-26
 2015,2015-12-31,FY2015 FY,total_debt,2.42962e+11,sec,2026-12-26
@@ -110,6 +115,7 @@ period,period_end,fiscal_label,metric,value,source,fetched_at
 2016,2016-12-31,FY2016 FY,operating_cash_flow,6494000000,sec,2026-12-26
 2016,2016-12-31,FY2016 FY,preferred_equity,1.1203e+10,sec,2026-12-26
 2016,2016-12-31,FY2016 FY,pretax_income,1.0304e+10,sec,2026-12-26
+2016,2016-12-31,FY2016 FY,revenue,3.079e+10,sec,2026-12-26
 2016,2016-12-31,FY2016 FY,shares_outstanding,392632230,sec,2026-12-26
 2016,2016-12-31,FY2016 FY,tax_provision,2906000000,sec,2026-12-26
 2016,2016-12-31,FY2016 FY,total_debt,1.97491e+11,sec,2026-12-26
@@ -124,6 +130,7 @@ period,period_end,fiscal_label,metric,value,source,fetched_at
 2017,2017-12-31,FY2017 FY,operating_cash_flow,-2.0489e+10,sec,2026-12-26
 2017,2017-12-31,FY2017 FY,preferred_equity,1.1853e+10,sec,2026-12-26
 2017,2017-12-31,FY2017 FY,pretax_income,1.1132e+10,sec,2026-12-26
+2017,2017-12-31,FY2017 FY,revenue,3.273e+10,sec,2026-12-26
 2017,2017-12-31,FY2017 FY,shares_outstanding,374808805,sec,2026-12-26
 2017,2017-12-31,FY2017 FY,tax_provision,6846000000,sec,2026-12-26
 2017,2017-12-31,FY2017 FY,total_debt,2.27579e+11,sec,2026-12-26
@@ -138,6 +145,7 @@ period,period_end,fiscal_label,metric,value,source,fetched_at
 2018,2018-12-31,FY2018 FY,operating_cash_flow,1.6564e+10,sec,2026-12-26
 2018,2018-12-31,FY2018 FY,preferred_equity,1.1203e+10,sec,2026-12-26
 2018,2018-12-31,FY2018 FY,pretax_income,1.2481e+10,sec,2026-12-26
+2018,2018-12-31,FY2018 FY,revenue,3.6616e+10,sec,2026-12-26
 2018,2018-12-31,FY2018 FY,shares_outstanding,367741973,sec,2026-12-26
 2018,2018-12-31,FY2018 FY,tax_provision,2022000000,sec,2026-12-26
 2018,2018-12-31,FY2018 FY,total_debt,2.36027e+11,sec,2026-12-26
@@ -152,6 +160,7 @@ period,period_end,fiscal_label,metric,value,source,fetched_at
 2019,2019-12-31,FY2019 FY,operating_cash_flow,2.3868e+10,sec,2026-12-26
 2019,2019-12-31,FY2019 FY,preferred_equity,1.1203e+10,sec,2026-12-26
 2019,2019-12-31,FY2019 FY,pretax_income,1.0583e+10,sec,2026-12-26
+2019,2019-12-31,FY2019 FY,revenue,3.6546e+10,sec,2026-12-26
 2019,2019-12-31,FY2019 FY,shares_outstanding,347343184,sec,2026-12-26
 2019,2019-12-31,FY2019 FY,tax_provision,2117000000,sec,2026-12-26
 2020,2020-12-31,FY2020 FY,capex,6309000000,sec,2026-12-26
@@ -165,6 +174,7 @@ period,period_end,fiscal_label,metric,value,source,fetched_at
 2020,2020-12-31,FY2020 FY,operating_cash_flow,-1.8535e+10,sec,2026-12-26
 2020,2020-12-31,FY2020 FY,preferred_equity,1.1203e+10,sec,2026-12-26
 2020,2020-12-31,FY2020 FY,pretax_income,1.2479e+10,sec,2026-12-26
+2020,2020-12-31,FY2020 FY,revenue,4.456e+10,sec,2026-12-26
 2020,2020-12-31,FY2020 FY,shares_outstanding,344088725,sec,2026-12-26
 2020,2020-12-31,FY2020 FY,tax_provision,3020000000,sec,2026-12-26
 2020,2020-12-31,FY2020 FY,total_debt,6085000000,sec,2026-12-26
@@ -179,6 +189,7 @@ period,period_end,fiscal_label,metric,value,source,fetched_at
 2021,2021-12-31,FY2021 FY,operating_cash_flow,6298000000,sec,2026-12-26
 2021,2021-12-31,FY2021 FY,preferred_equity,1.0703e+10,sec,2026-12-26
 2021,2021-12-31,FY2021 FY,pretax_income,2.7044e+10,sec,2026-12-26
+2021,2021-12-31,FY2021 FY,revenue,5.9339e+10,sec,2026-12-26
 2021,2021-12-31,FY2021 FY,shares_outstanding,333573254,sec,2026-12-26
 2021,2021-12-31,FY2021 FY,tax_provision,5409000000,sec,2026-12-26
 2021,2021-12-31,FY2021 FY,total_debt,6730000000,sec,2026-12-26
@@ -204,6 +215,7 @@ period,period_end,fiscal_label,metric,value,source,fetched_at
 2022,2022-12-31,,preferred_equity,1.0703e+10,yahoo,2026-12-26
 2022,2022-12-31,FY2022 FY,pretax_income,1.3486e+10,sec,2026-12-26
 2022,2022-12-31,,pretax_income,1.3486e+10,yahoo,2026-12-26
+2022,2022-12-31,FY2022 FY,revenue,4.7365e+10,sec,2026-12-26
 2022,2022-12-31,,revenue,4.7365e+10,yahoo,2026-12-26
 2022,2022-12-31,FY2022 FY,shares_outstanding,334918639,sec,2026-12-26
 2022,2022-12-31,,shares_outstanding,334918639,yahoo,2026-12-26
@@ -233,6 +245,7 @@ period,period_end,fiscal_label,metric,value,source,fetched_at
 2023,2023-12-31,,preferred_equity,1.1203e+10,yahoo,2026-12-26
 2023,2023-12-31,FY2023 FY,pretax_income,1.0739e+10,sec,2026-12-26
 2023,2023-12-31,,pretax_income,1.0739e+10,yahoo,2026-12-26
+2023,2023-12-31,FY2023 FY,revenue,4.6254e+10,sec,2026-12-26
 2023,2023-12-31,,revenue,4.6254e+10,yahoo,2026-12-26
 2023,2023-12-31,FY2023 FY,shares_outstanding,323376354,sec,2026-12-26
 2023,2023-12-31,,shares_outstanding,323376354,yahoo,2026-12-26
@@ -262,6 +275,7 @@ period,period_end,fiscal_label,metric,value,source,fetched_at
 2024,2024-12-31,,preferred_equity,1.3253e+10,yahoo,2026-12-26
 2024,2024-12-31,FY2024 FY,pretax_income,1.8397e+10,sec,2026-12-26
 2024,2024-12-31,,pretax_income,1.8397e+10,yahoo,2026-12-26
+2024,2024-12-31,FY2024 FY,revenue,5.3512e+10,sec,2026-12-26
 2024,2024-12-31,,revenue,5.3512e+10,yahoo,2026-12-26
 2024,2024-12-31,FY2024 FY,shares_outstanding,310653708,sec,2026-12-26
 2024,2024-12-31,,shares_outstanding,310653708,yahoo,2026-12-26
@@ -291,6 +305,7 @@ period,period_end,fiscal_label,metric,value,source,fetched_at
 2025,2025-12-31,,preferred_equity,1.5153e+10,yahoo,2026-12-26
 2025,2025-12-31,FY2025 FY,pretax_income,2.1852e+10,sec,2026-12-26
 2025,2025-12-31,,pretax_income,2.1852e+10,yahoo,2026-12-26
+2025,2025-12-31,FY2025 FY,revenue,5.8283e+10,sec,2026-12-26
 2025,2025-12-31,,revenue,5.8283e+10,yahoo,2026-12-26
 2025,2025-12-31,FY2025 FY,shares_outstanding,296476742,sec,2026-12-26
 2025,2025-12-31,,shares_outstanding,296476742,yahoo,2026-12-26
