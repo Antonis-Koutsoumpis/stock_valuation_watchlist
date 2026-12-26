@@ -414,3 +414,14 @@ def test_shares_in_another_unit():
     assert list(metrics._shares(w)) == [2.1e9, 2.1e9]
     w = pd.DataFrame({"shares_outstanding": [100.0], "diluted_shares": [102.0]}, index=["2026Q3"])
     assert metrics._shares(w).iloc[0] == 100.0
+
+
+def test_sec_revenue_takes_the_total():
+    part = [_fact("2023-01-01", "2023-03-31", 15, "2023-04-30")]
+    total = [_fact("2023-01-01", "2023-03-31", 160, "2023-04-30"), _fact("2023-04-01", "2023-06-30", 170, "2023-07-30")]
+    data = {"facts": {"us-gaap": {
+        "RevenueFromContractWithCustomerExcludingAssessedTax": {"units": {"USD": part}},
+        "Revenues": {"units": {"USD": total}},
+    }}}
+    q, _ = fetch_sec.parse_companyfacts(data)
+    assert q[q.metric == "revenue"].set_index("period")["value"].to_dict() == {"2023Q1": 160, "2023Q2": 170}

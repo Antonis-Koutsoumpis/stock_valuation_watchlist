@@ -44,6 +44,9 @@ INSTANT_CONCEPTS = {
     "debt_long_term_current": ["LongTermDebtCurrent"],
     "debt_short_term": ["ShortTermBorrowings", "CommercialPaper"],
 }
+# Some companies tag only part of their revenue with the first concept (e.g. Marathon Digital,
+# SoFi), and the total with a later one: the largest value per period is the total revenue.
+TAKE_LARGEST = {"revenue"}
 # Not additive across quarters, so never derived by subtracting year-to-date values
 # (EPS Q4 is approximated from the full year, see _duration_series).
 NON_ADDITIVE = {"eps_diluted", "diluted_shares"}
@@ -159,10 +162,12 @@ def parse_companyfacts(data: dict, splits: pd.Series | None = None) -> tuple[pd.
             df = _split_adjust(df, metric, splits)
             fiscal.update({k: v for k, v in _fiscal_labels(df).items() if k not in fiscal})
             q, a = _duration_series(df, metric not in NON_ADDITIVE, q4_from_year=metric == "eps_diluted")
-            for end, v in q.items():
-                q_vals.setdefault(end, v)
-            for end, v in a.items():
-                a_vals.setdefault(end, v)
+            for vals, new in ((q_vals, q), (a_vals, a)):
+                for end, v in new.items():
+                    if metric in TAKE_LARGEST and end in vals:
+                        vals[end] = max(vals[end], v)
+                    else:
+                        vals.setdefault(end, v)
         year_ends.update(a_vals)
         q_rows += _rows(q_vals, quarter_label, metric, fiscal, fetched_at)
         a_rows += _rows(a_vals, year_label, metric, fiscal, fetched_at)
