@@ -39,6 +39,7 @@ period,period_end,fiscal_label,metric,value,source,fetched_at
 2021Q1,2021-01-30,FY2022 FY,net_income,16534000,sec,2026-12-26
 2021Q1,2021-01-30,FY2022 FY,operating_cash_flow,158308000,sec,2026-12-26
 2021Q1,2021-01-30,FY2022 FY,operating_income,-1747000,sec,2026-12-26
+2021Q1,2021-01-30,FY2022 FY,preferred_equity,0,sec,2026-12-26
 2021Q1,2021-01-30,FY2022 FY,revenue,797819000,sec,2026-12-26
 2021Q1,2021-01-30,FY2022 FY,shares_outstanding,675402000,sec,2026-12-26
 2021Q1,2021-01-30,FY2022 FY,tax_provision,-39406000,sec,2026-12-26
@@ -87,6 +88,7 @@ period,period_end,fiscal_label,metric,value,source,fetched_at
 2022Q1,2022-01-29,FY2022 FY,net_income,6200000,sec,2026-12-26
 2022Q1,2022-01-29,FY2022 FY,operating_cash_flow,346200000,sec,2026-12-26
 2022Q1,2022-01-29,FY2022 FY,operating_income,34700000,sec,2026-12-26
+2022Q1,2022-01-29,FY2022 FY,preferred_equity,0,sec,2026-12-26
 2022Q1,2022-01-29,FY2022 FY,revenue,1343000000,sec,2026-12-26
 2022Q1,2022-01-29,FY2022 FY,shares_outstanding,846700000,sec,2026-12-26
 2022Q1,2022-01-29,FY2022 FY,tax_provision,-4100000,sec,2026-12-26
@@ -135,6 +137,7 @@ period,period_end,fiscal_label,metric,value,source,fetched_at
 2023Q1,2023-01-28,FY2023 FY,net_income,-15400000,sec,2026-12-26
 2023Q1,2023-01-28,FY2023 FY,operating_cash_flow,351500000,sec,2026-12-26
 2023Q1,2023-01-28,FY2023 FY,operating_income,23300000,sec,2026-12-26
+2023Q1,2023-01-28,FY2023 FY,preferred_equity,0,sec,2026-12-26
 2023Q1,2023-01-28,FY2023 FY,revenue,1418500000,sec,2026-12-26
 2023Q1,2023-01-28,FY2023 FY,shares_outstanding,856100000,sec,2026-12-26
 2023Q1,2023-01-28,FY2023 FY,tax_provision,-7800000,sec,2026-12-26
@@ -183,6 +186,7 @@ period,period_end,fiscal_label,metric,value,source,fetched_at
 2024Q1,2024-02-03,FY2024 FY,net_income,-392700000,sec,2026-12-26
 2024Q1,2024-02-03,FY2024 FY,operating_cash_flow,546600000,sec,2026-12-26
 2024Q1,2024-02-03,FY2024 FY,operating_income,-33300000,sec,2026-12-26
+2024Q1,2024-02-03,FY2024 FY,preferred_equity,0,sec,2026-12-26
 2024Q1,2024-02-03,FY2024 FY,revenue,1426500000,sec,2026-12-26
 2024Q1,2024-02-03,FY2024 FY,shares_outstanding,865500000,sec,2026-12-26
 2024Q1,2024-02-03,FY2024 FY,tax_provision,305400000,sec,2026-12-26
@@ -231,6 +235,7 @@ period,period_end,fiscal_label,metric,value,source,fetched_at
 2025Q1,2025-02-01,FY2025 FY,net_income,200200000,sec,2026-12-26
 2025Q1,2025-02-01,FY2025 FY,operating_cash_flow,514000000,sec,2026-12-26
 2025Q1,2025-02-01,FY2025 FY,operating_income,235200000,sec,2026-12-26
+2025Q1,2025-02-01,FY2025 FY,preferred_equity,0,sec,2026-12-26
 2025Q1,2025-02-01,FY2025 FY,revenue,1817400000,sec,2026-12-26
 2025Q1,2025-02-01,FY2025 FY,shares_outstanding,866000000,sec,2026-12-26
 2025Q1,2025-02-01,FY2025 FY,tax_provision,-400000,sec,2026-12-26
@@ -251,10 +256,12 @@ period,period_end,fiscal_label,metric,value,source,fetched_at
 2025Q3,2025-07-31,,capex,48600000,yahoo,2026-12-26
 2025Q3,2025-08-02,FY2026 Q2,cash,1224400000,sec,2026-12-26
 2025Q3,2025-07-31,,cash,1224400000,yahoo,2026-12-26
+2025Q3,2025-07-31,,depreciation,327800000,yahoo,2026-12-26
 2025Q3,2025-08-02,FY2026 Q2,diluted_shares,870400000,sec,2026-12-26
 2025Q3,2025-07-31,,diluted_shares,870400000,yahoo,2026-12-05
 2025Q3,2025-08-02,FY2026 Q2,dividends_paid,51700000,sec,2026-12-26
 2025Q3,2025-07-31,,dividends_paid,51700000,yahoo,2026-12-26
+2025Q3,2025-07-31,,ebitda_reported,626600000,yahoo,2026-12-26
 2025Q3,2025-08-02,FY2026 Q2,eps_diluted,0.22,sec,2026-12-26
 2025Q3,2025-07-31,,eps_diluted,0.22,yahoo,2026-12-05
 2025Q3,2025-08-02,FY2026 Q2,equity,1.34217e+10,sec,2026-12-26
@@ -277,10 +284,12 @@ period,period_end,fiscal_label,metric,value,source,fetched_at
 2025Q4,2025-10-31,,capex,74700000,yahoo,2026-12-26
 2025Q4,2025-11-01,FY2026 Q3,cash,2714500000,sec,2026-12-26
 2025Q4,2025-10-31,,cash,2714500000,yahoo,2026-12-26
+2025Q4,2025-10-31,,depreciation,315900000,yahoo,2026-12-26
 2025Q4,2025-11-01,FY2026 Q3,diluted_shares,863700000,sec,2026-12-26
 2025Q4,2025-10-31,,diluted_shares,863700000,yahoo,2026-12-26
 2025Q4,2025-11-01,FY2026 Q3,dividends_paid,50800000,sec,2026-12-26
 2025Q4,2025-10-31,,dividends_paid,50800000,yahoo,2026-12-26
+2025Q4,2025-10-31,,ebitda_reported,2592100000,yahoo,2026-12-26
 2025Q4,2025-11-01,FY2026 Q3,eps_diluted,2.2,sec,2026-12-26
 2025Q4,2025-10-31,,eps_diluted,2.2,yahoo,2026-12-26
 2025Q4,2025-11-01,FY2026 Q3,equity,1.40566e+10,sec,2026-12-26
@@ -303,9 +312,11 @@ period,period_end,fiscal_label,metric,value,source,fetched_at
 2026Q1,2026-01-31,,capex,115400000,yahoo,2026-12-26
 2026Q1,2026-01-31,FY2026 FY,cash,2638800000,sec,2026-12-26
 2026Q1,2026-01-31,,cash,2638800000,yahoo,2026-12-26
+2026Q1,2026-01-31,,depreciation,317000000,yahoo,2026-12-26
 2026Q1,2026-01-31,,diluted_shares,869100000,yahoo,2026-12-26
 2026Q1,2026-01-31,FY2026 FY,dividends_paid,50800000,sec,2026-12-26
 2026Q1,2026-01-31,,dividends_paid,50800000,yahoo,2026-12-26
+2026Q1,2026-01-31,,ebitda_reported,758900000,yahoo,2026-12-26
 2026Q1,2026-01-31,FY2026 FY,eps_diluted,0.45,sec,2026-12-26
 2026Q1,2026-01-31,,eps_diluted,0.46,yahoo,2026-12-26
 2026Q1,2026-01-31,FY2026 FY,equity,1.43084e+10,sec,2026-12-26
@@ -316,6 +327,8 @@ period,period_end,fiscal_label,metric,value,source,fetched_at
 2026Q1,2026-01-31,,operating_cash_flow,373700000,yahoo,2026-12-26
 2026Q1,2026-01-31,FY2026 FY,operating_income,404400000,sec,2026-12-26
 2026Q1,2026-01-31,,operating_income,413900000,yahoo,2026-12-26
+2026Q1,2026-01-31,FY2026 FY,preferred_equity,0,sec,2026-12-26
+2026Q1,2026-01-31,,preferred_equity,0,yahoo,2026-12-26
 2026Q1,2026-01-31,,pretax_income,381600000,yahoo,2026-12-26
 2026Q1,2026-01-31,FY2026 FY,revenue,2218700000,sec,2026-12-26
 2026Q1,2026-01-31,,revenue,2218700000,yahoo,2026-12-26
@@ -329,10 +342,12 @@ period,period_end,fiscal_label,metric,value,source,fetched_at
 2026Q2,2026-04-30,,capex,156200000,yahoo,2026-12-26
 2026Q2,2026-05-02,FY2027 Q1,cash,3843600000,sec,2026-12-26
 2026Q2,2026-04-30,,cash,3843600000,yahoo,2026-12-26
+2026Q2,2026-04-30,,depreciation,320600000,yahoo,2026-12-26
 2026Q2,2026-05-02,FY2027 Q1,diluted_shares,893300000,sec,2026-12-26
 2026Q2,2026-04-30,,diluted_shares,893300000,yahoo,2026-12-26
 2026Q2,2026-05-02,FY2027 Q1,dividends_paid,53800000,sec,2026-12-26
 2026Q2,2026-04-30,,dividends_paid,53800000,yahoo,2026-12-26
+2026Q2,2026-04-30,,ebitda_reported,670700000,yahoo,2026-12-26
 2026Q2,2026-05-02,FY2027 Q1,eps_diluted,0.04,sec,2026-12-26
 2026Q2,2026-04-30,,eps_diluted,0.04,yahoo,2026-12-26
 2026Q2,2026-05-02,FY2027 Q1,equity,1.82158e+10,sec,2026-12-26
@@ -343,6 +358,8 @@ period,period_end,fiscal_label,metric,value,source,fetched_at
 2026Q2,2026-04-30,,operating_cash_flow,638800000,yahoo,2026-12-26
 2026Q2,2026-05-02,FY2027 Q1,operating_income,339400000,sec,2026-12-26
 2026Q2,2026-04-30,,operating_income,350100000,yahoo,2026-12-26
+2026Q2,2026-05-02,FY2027 Q1,preferred_equity,0,sec,2026-12-26
+2026Q2,2026-04-30,,preferred_equity,0,yahoo,2026-12-26
 2026Q2,2026-04-30,,pretax_income,83300000,yahoo,2026-12-26
 2026Q2,2026-05-02,FY2027 Q1,revenue,2417800000,sec,2026-12-26
 2026Q2,2026-04-30,,revenue,2417800000,yahoo,2026-12-26
@@ -355,10 +372,12 @@ period,period_end,fiscal_label,metric,value,source,fetched_at
 2026Q3,2026-07-31,,capex,131200000,yahoo,2026-12-26
 2026Q3,2026-08-01,FY2027 Q2,cash,3932800000,sec,2026-12-26
 2026Q3,2026-07-31,,cash,3932800000,yahoo,2026-12-26
+2026Q3,2026-07-31,,depreciation,308000000,yahoo,2026-12-26
 2026Q3,2026-08-01,FY2027 Q2,diluted_shares,921200000,sec,2026-12-26
 2026Q3,2026-07-31,,diluted_shares,921200000,yahoo,2026-12-26
 2026Q3,2026-08-01,FY2027 Q2,dividends_paid,53900000,sec,2026-12-26
 2026Q3,2026-07-31,,dividends_paid,53900000,yahoo,2026-12-26
+2026Q3,2026-07-31,,ebitda_reported,764900000,yahoo,2026-12-26
 2026Q3,2026-08-01,FY2027 Q2,eps_diluted,0.33,sec,2026-12-26
 2026Q3,2026-07-31,,eps_diluted,0.33,yahoo,2026-12-26
 2026Q3,2026-08-01,FY2027 Q2,equity,1.85316e+10,sec,2026-12-26
@@ -369,6 +388,8 @@ period,period_end,fiscal_label,metric,value,source,fetched_at
 2026Q3,2026-07-31,,operating_cash_flow,605500000,yahoo,2026-12-26
 2026Q3,2026-08-01,FY2027 Q2,operating_income,459700000,sec,2026-12-26
 2026Q3,2026-07-31,,operating_income,456900000,yahoo,2026-12-26
+2026Q3,2026-08-01,FY2027 Q2,preferred_equity,0,sec,2026-12-26
+2026Q3,2026-07-31,,preferred_equity,0,yahoo,2026-12-26
 2026Q3,2026-07-31,,pretax_income,378300000,yahoo,2026-12-26
 2026Q3,2026-08-01,FY2027 Q2,revenue,2739300000,sec,2026-12-26
 2026Q3,2026-07-31,,revenue,2739300000,yahoo,2026-12-26
@@ -388,6 +409,7 @@ period,period_end,fiscal_label,metric,value,source,fetched_at
 2026Q4,2026-10-31,FY2027 Q3,net_income,693100000,sec,2026-12-26
 2026Q4,2026-10-31,FY2027 Q3,operating_cash_flow,775500000,sec,2026-12-26
 2026Q4,2026-10-31,FY2027 Q3,operating_income,643900000,sec,2026-12-26
+2026Q4,2026-10-31,FY2027 Q3,preferred_equity,0,sec,2026-12-26
 2026Q4,2026-10-31,FY2027 Q3,revenue,3155200000,sec,2026-12-26
 2026Q4,2026-10-31,,revenue,3155200000,yahoo,2026-12-26
 2026Q4,2026-10-31,FY2027 Q3,tax_provision,103700000,sec,2026-12-26

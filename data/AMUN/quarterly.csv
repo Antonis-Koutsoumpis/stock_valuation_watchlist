@@ -5,10 +5,12 @@ period,period_end,fiscal_label,metric,value,source,fetched_at
 2025Q2,2025-06-30,,diluted_shares,205419262,yahoo,2026-12-01
 2025Q2,2025-06-30,,eps_diluted,3.48,yahoo,2026-12-01
 2025Q2,2025-06-30,,equity,1.1992886e+10,yahoo,2026-12-26
+2025Q2,2025-06-30,,minority_interest,46157000,yahoo,2026-12-26
 2025Q2,2025-06-30,,shares_outstanding,203794004,yahoo,2026-12-26
 2025Q2,2025-06-30,,total_debt,626817000,yahoo,2026-12-26
 2025Q4,2025-12-31,,cash,1897931000,yahoo,2026-12-26
 2025Q4,2025-12-31,,equity,1.2655315e+10,yahoo,2026-12-26
+2025Q4,2025-12-31,,minority_interest,46063000,yahoo,2026-12-26
 2025Q4,2025-12-31,,shares_outstanding,204754480,yahoo,2026-12-26
 2025Q4,2025-12-31,,total_debt,2019613000,yahoo,2026-12-26
 2026Q1,2026-03-31,,diluted_shares,205988024,yahoo,2026-12-01
@@ -17,5 +19,6 @@ period,period_end,fiscal_label,metric,value,source,fetched_at
 2026Q2,2026-06-30,,diluted_shares,206386326,yahoo,2026-12-01
 2026Q2,2026-06-30,,eps_diluted,1.98,yahoo,2026-12-01
 2026Q2,2026-06-30,,equity,1.2477066e+10,yahoo,2026-12-26
+2026Q2,2026-06-30,,minority_interest,53694000,yahoo,2026-12-26
 2026Q2,2026-06-30,,shares_outstanding,201580721,yahoo,2026-12-26
 2026Q2,2026-06-30,,total_debt,686837000,yahoo,2026-12-26
