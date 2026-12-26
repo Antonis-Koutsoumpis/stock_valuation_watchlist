@@ -228,7 +228,7 @@ period,period_end,fiscal_label,metric,value,source,fetched_at
 2022,2022-10-31,,preferred_equity,0,yahoo,2026-12-26
 2022,2022-10-31,FY2022 FY,pretax_income,1103452000,sec,2026-12-26
 2022,2022-10-31,,pretax_income,1103452000,yahoo,2026-12-26
-2022,2022-10-31,FY2022 FY,revenue,4615714000,sec,2026-12-26
+2022,2022-10-31,FY2022 FY,revenue,5081542000,sec,2026-12-26
 2022,2022-10-31,,revenue,4615714000,yahoo,2026-12-18
 2022,2022-10-31,FY2022 FY,shares_outstanding,152375000,sec,2026-12-26
 2022,2022-10-31,,shares_outstanding,152375000,yahoo,2026-12-26

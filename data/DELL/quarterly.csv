@@ -135,7 +135,7 @@ period,period_end,fiscal_label,metric,value,source,fetched_at
 2017Q4,2017-11-03,FY2019 Q3,operating_cash_flow,1639000000,sec,2026-12-26
 2017Q4,2017-11-03,FY2019 Q3,operating_income,-410000000,sec,2026-12-26
 2017Q4,2017-11-03,FY2019 Q3,pretax_income,-1092000000,sec,2026-12-26
-2017Q4,2017-11-03,FY2019 Q3,revenue,1.9556e+10,sec,2026-12-26
+2017Q4,2017-11-03,FY2019 Q3,revenue,1.961e+10,sec,2026-12-26
 2017Q4,2017-11-03,FY2019 Q3,shares_outstanding,2740130022,sec,2026-12-26
 2017Q4,2017-11-03,FY2019 Q3,tax_provision,-241000000,sec,2026-12-26
 2017Q4,2017-11-03,FY2019 Q3,total_debt,5.1651e+10,sec,2026-12-26

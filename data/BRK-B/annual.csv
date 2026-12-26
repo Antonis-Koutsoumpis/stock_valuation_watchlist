@@ -114,7 +114,7 @@ period,period_end,fiscal_label,metric,value,source,fetched_at
 2018,2018-12-31,FY2018 FY,net_income,4021000000,sec,2026-12-26
 2018,2018-12-31,FY2018 FY,operating_cash_flow,3.74e+10,sec,2026-12-26
 2018,2018-12-31,FY2018 FY,pretax_income,4001000000,sec,2026-12-26
-2018,2018-12-31,FY2018 FY,revenue,1.75445e+11,sec,2026-12-26
+2018,2018-12-31,FY2018 FY,revenue,2.47837e+11,sec,2026-12-26
 2018,2018-12-31,FY2018 FY,tax_provision,-321000000,sec,2026-12-26
 2019,2019-12-31,FY2019 FY,capex,1.5979e+10,sec,2026-12-26
 2019,2019-12-31,FY2019 FY,depreciation,1.0064e+10,sec,2026-12-26
@@ -123,7 +123,7 @@ period,period_end,fiscal_label,metric,value,source,fetched_at
 2019,2019-12-31,FY2019 FY,net_income,8.1417e+10,sec,2026-12-26
 2019,2019-12-31,FY2019 FY,operating_cash_flow,3.8687e+10,sec,2026-12-26
 2019,2019-12-31,FY2019 FY,pretax_income,1.02696e+11,sec,2026-12-26
-2019,2019-12-31,FY2019 FY,revenue,1.76512e+11,sec,2026-12-26
+2019,2019-12-31,FY2019 FY,revenue,2.54616e+11,sec,2026-12-26
 2019,2019-12-31,FY2019 FY,tax_provision,2.0904e+10,sec,2026-12-26
 2020,2020-12-31,FY2020 FY,capex,1.3012e+10,sec,2026-12-26
 2020,2020-12-31,FY2020 FY,depreciation,1.0596e+10,sec,2026-12-26
@@ -132,7 +132,7 @@ period,period_end,fiscal_label,metric,value,source,fetched_at
 2020,2020-12-31,FY2020 FY,net_income,4.2521e+10,sec,2026-12-26
 2020,2020-12-31,FY2020 FY,operating_cash_flow,3.9773e+10,sec,2026-12-26
 2020,2020-12-31,FY2020 FY,pretax_income,5.5693e+10,sec,2026-12-26
-2020,2020-12-31,FY2020 FY,revenue,1.66733e+11,sec,2026-12-26
+2020,2020-12-31,FY2020 FY,revenue,2.45579e+11,sec,2026-12-26
 2020,2020-12-31,FY2020 FY,tax_provision,1.244e+10,sec,2026-12-26
 2021,2021-12-31,FY2021 FY,capex,1.3276e+10,sec,2026-12-26
 2021,2021-12-31,FY2021 FY,depreciation,1.0718e+10,sec,2026-12-26
@@ -141,7 +141,7 @@ period,period_end,fiscal_label,metric,value,source,fetched_at
 2021,2021-12-31,FY2021 FY,net_income,8.9937e+10,sec,2026-12-26
 2021,2021-12-31,FY2021 FY,operating_cash_flow,3.9427e+10,sec,2026-12-26
 2021,2021-12-31,FY2021 FY,pretax_income,1.11861e+11,sec,2026-12-26
-2021,2021-12-31,FY2021 FY,revenue,1.91252e+11,sec,2026-12-26
+2021,2021-12-31,FY2021 FY,revenue,2.76185e+11,sec,2026-12-26
 2021,2021-12-31,FY2021 FY,tax_provision,2.0912e+10,sec,2026-12-26
 2022,2022-12-31,FY2022 FY,capex,1.5464e+10,sec,2026-12-26
 2022,2022-12-31,,capex,1.5464e+10,yahoo,2026-12-26
@@ -161,7 +161,7 @@ period,period_end,fiscal_label,metric,value,source,fetched_at
 2022,2022-12-31,,operating_income,-2.6148e+10,yahoo,2026-12-26
 2022,2022-12-31,FY2022 FY,pretax_income,-3.05e+10,sec,2026-12-26
 2022,2022-12-31,,pretax_income,-3.05e+10,yahoo,2026-12-26
-2022,2022-12-31,FY2022 FY,revenue,2.07771e+11,sec,2026-12-26
+2022,2022-12-31,FY2022 FY,revenue,3.0202e+11,sec,2026-12-26
 2022,2022-12-31,,revenue,3.0202e+11,yahoo,2026-12-26
 2022,2022-12-31,,shares_outstanding,1459733,yahoo,2026-12-26
 2022,2022-12-31,FY2022 FY,tax_provision,-8502000000,sec,2026-12-26
@@ -185,7 +185,7 @@ period,period_end,fiscal_label,metric,value,source,fetched_at
 2023,2023-12-31,,operating_income,1.25169e+11,yahoo,2026-12-26
 2023,2023-12-31,FY2023 FY,pretax_income,1.20166e+11,sec,2026-12-26
 2023,2023-12-31,,pretax_income,1.20166e+11,yahoo,2026-12-26
-2023,2023-12-31,FY2023 FY,revenue,2.54906e+11,sec,2026-12-26
+2023,2023-12-31,FY2023 FY,revenue,3.64482e+11,sec,2026-12-26
 2023,2023-12-31,,revenue,3.64482e+11,yahoo,2026-12-26
 2023,2023-12-31,,shares_outstanding,1441483,yahoo,2026-12-26
 2023,2023-12-31,FY2023 FY,tax_provision,2.3019e+10,sec,2026-12-26
@@ -209,7 +209,7 @@ period,period_end,fiscal_label,metric,value,source,fetched_at
 2024,2024-12-31,,operating_income,1.15576e+11,yahoo,2026-12-26
 2024,2024-12-31,FY2024 FY,pretax_income,1.10376e+11,sec,2026-12-26
 2024,2024-12-31,,pretax_income,1.10376e+11,yahoo,2026-12-26
-2024,2024-12-31,FY2024 FY,revenue,2.49714e+11,sec,2026-12-26
+2024,2024-12-31,FY2024 FY,revenue,3.71433e+11,sec,2026-12-26
 2024,2024-12-31,,revenue,3.71433e+11,yahoo,2026-12-26
 2024,2024-12-31,,shares_outstanding,1438223,yahoo,2026-12-26
 2024,2024-12-31,FY2024 FY,tax_provision,2.0815e+10,sec,2026-12-26
@@ -233,7 +233,7 @@ period,period_end,fiscal_label,metric,value,source,fetched_at
 2025,2025-12-31,,operating_income,8.7528e+10,yahoo,2026-12-26
 2025,2025-12-31,FY2025 FY,pretax_income,8.2459e+10,sec,2026-12-26
 2025,2025-12-31,,pretax_income,8.2459e+10,yahoo,2026-12-26
-2025,2025-12-31,FY2025 FY,revenue,2.47244e+11,sec,2026-12-26
+2025,2025-12-31,FY2025 FY,revenue,3.71444e+11,sec,2026-12-26
 2025,2025-12-31,,revenue,3.71444e+11,yahoo,2026-12-26
 2025,2025-12-31,,shares_outstanding,1438223,yahoo,2026-12-26
 2025,2025-12-31,FY2025 FY,tax_provision,1.5199e+10,sec,2026-12-26
