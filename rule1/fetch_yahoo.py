@@ -23,6 +23,10 @@ STATEMENT_ROWS = {
     "equity": ["Stockholders Equity", "Common Stock Equity"],
     "shares_outstanding": ["Ordinary Shares Number", "Share Issued"],
     "operating_cash_flow": ["Operating Cash Flow"],
+    "depreciation": ["Reconciled Depreciation", "Depreciation And Amortization", "Depreciation Amortization Depletion"],
+    "ebitda_reported": ["EBITDA", "Normalized EBITDA"],
+    "minority_interest": ["Minority Interest"],
+    "preferred_equity": ["Preferred Stock Equity", "Preferred Stock"],
     "capex": ["Capital Expenditure"],
     "dividends_paid": ["Cash Dividends Paid", "Common Stock Dividend Paid"],
 }

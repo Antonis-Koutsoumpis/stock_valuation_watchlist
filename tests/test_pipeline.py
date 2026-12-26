@@ -385,3 +385,23 @@ def test_multpl_values_back_to_nominal_dollars():
     cpi = pd.Series([50.0, 100.0], index=pd.to_datetime(["2000-01-01", "2026-09-01"]))
     real = pd.Series([200.0, 300.0, 310.0], index=pd.to_datetime(["2000-01-01", "2026-09-01", "2026-11-01"]))
     assert market.nominal(real, cpi).tolist() == pytest.approx([100.0, 300.0, 310.0])
+
+
+def test_ebitda_ev_and_fcf_yield():
+    from rule1 import metrics
+    rows = []
+    for i, p in enumerate(["2025Q1", "2025Q2", "2025Q3", "2025Q4"]):
+        for m, v in {"revenue": 100, "net_income": 10, "eps_diluted": 1, "operating_income": 20, "depreciation": 5,
+                     "operating_cash_flow": 18, "capex": 8, "pretax_income": 15, "tax_provision": 3,
+                     "total_debt": 300, "cash": 100, "equity": 500, "shares_outstanding": 10,
+                     "minority_interest": 50}.items():
+            rows.append({"period": p, "metric": m, "value": v, "source": "sec"})
+    st = pd.DataFrame(rows)
+    q = metrics.quarterly(st, pd.DataFrame(columns=st.columns))
+    assert q["ebitda_ttm"].iloc[-1] == 100  # 4 × (20 + 5)
+    prices = pd.DataFrame({"close": [50.0]}, index=pd.DatetimeIndex(["2026-03-01"], name="date"))
+    d = metrics.daily(prices, q, pd.DataFrame(columns=["date", "metric", "value"]))
+    # market cap 500; EV = 500 + 300 + 50 − 100 = 750
+    assert d["enterprise_value"].iloc[-1] == 750
+    assert d["ebitda_ev"].iloc[-1] == pytest.approx(100 / 750)
+    assert d["fcf_yield"].iloc[-1] == pytest.approx(40 / 500)

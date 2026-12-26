@@ -28,6 +28,8 @@ DURATION_CONCEPTS = {
     "tax_provision": ["IncomeTaxExpenseBenefit"],
     "diluted_shares": ["WeightedAverageNumberOfDilutedSharesOutstanding"],
     "operating_cash_flow": ["NetCashProvidedByUsedInOperatingActivities"],
+    "depreciation": ["DepreciationDepletionAndAmortization", "DepreciationAmortizationAndAccretionNet",
+                     "DepreciationAndAmortization", "DepreciationAmortizationAndOther", "Depreciation"],
     "capex": ["PaymentsToAcquirePropertyPlantAndEquipment", "PaymentsToAcquireProductiveAssets"],
     "dividends_paid": ["PaymentsOfDividends", "PaymentsOfDividendsCommonStock"],
 }
@@ -35,6 +37,8 @@ INSTANT_CONCEPTS = {
     "cash": ["CashAndCashEquivalentsAtCarryingValue"],
     "equity": ["StockholdersEquity"],
     "shares_outstanding": ["CommonStockSharesOutstanding"],
+    "minority_interest": ["MinorityInterest"],
+    "preferred_equity": ["PreferredStockValue"],
     "debt_total_long_term": ["LongTermDebt"],
     "debt_long_term_noncurrent": ["LongTermDebtNoncurrent"],
     "debt_long_term_current": ["LongTermDebtCurrent"],

@@ -37,6 +37,8 @@ FILTERS = {
     "Trailing P/E": Filter(DAILY["trailing_pe"].help, {"Latest": "trailing_pe"}),
     "Forward P/E": Filter(DAILY["forward_pe"].help, {"Latest": "forward_pe"}),
     "Price/Book": Filter(DAILY["price_book"].help, {"Latest": "price_book"}),
+    "EBITDA / EV": Filter(DAILY["ebitda_ev"].help, {"Latest": "ebitda_ev"}, percent=True),
+    "FCF / Market cap": Filter(DAILY["fcf_yield"].help, {"Latest": "fcf_yield"}, percent=True),
     "Dividend yield": Filter(DAILY["trailing_div_yield"].help, {"Latest": "trailing_div_yield"}, percent=True),
     "Net Debt / FCF": Filter(QUARTERLY["net_debt_fcf_ttm"].help, {"Latest": "net_debt_fcf_ttm"}),
     "BVPS": Filter(QUARTERLY["bvps"].help, {"Latest": "bvps"}),
@@ -70,7 +72,8 @@ def _last(df: pd.DataFrame, col: str):
 
 
 def summary_row(daily: pd.DataFrame, quarterly: pd.DataFrame, annual: pd.DataFrame, dcf: pd.DataFrame) -> dict:
-    row = {c: _last(daily, c) for c in ["close", "trailing_pe", "forward_pe", "price_book", "trailing_div_yield"]}
+    row = {c: _last(daily, c) for c in ["close", "trailing_pe", "forward_pe", "price_book", "trailing_div_yield",
+                                     "ebitda_ev", "fcf_yield"]}
     row.update({c: _last(quarterly, c) for c in ["roic_ttm", "bvps", "net_debt_fcf_ttm"]})
     roic = annual["roic"].dropna() if "roic" in annual else pd.Series(dtype=float)
     for n in YEARS:

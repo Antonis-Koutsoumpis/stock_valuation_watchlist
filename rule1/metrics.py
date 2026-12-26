@@ -12,7 +12,8 @@ from .periods import quarter_end
 
 SOURCE_PRIORITY = {"manual": 0, "sec": 1, "yahoo": 2}
 FLOW_METRICS = ["revenue", "net_income", "eps_diluted", "operating_income", "pretax_income",
-                "tax_provision", "operating_cash_flow", "capex", "dividends_paid", "nopat", "fcf"]
+                "tax_provision", "operating_cash_flow", "capex", "dividends_paid", "nopat", "fcf",
+                "depreciation", "ebitda_reported", "ebitda"]
 RULE1_METRICS = ["roic", "bvps", "revenue", "eps_diluted", "fcf", "net_debt_fcf"]
 AVERAGED = {"roic", "net_debt_fcf"}  # shown as averages in the growth table, not as growth
 DEFAULT_TAX_RATE = 0.25
@@ -46,6 +47,9 @@ def _derive(w: pd.DataFrame, flows: pd.DataFrame) -> pd.DataFrame:
     out["net_income"] = flows["net_income"]
     out["nopat"] = flows["nopat"]
     out["fcf"] = flows["fcf"]
+    out["ebitda"] = flows["ebitda"]
+    out["minority_interest"] = _col(w, "minority_interest")
+    out["preferred_equity"] = _col(w, "preferred_equity")
     out["roic"] = flows["nopat"] / (debt + equity)
     out["bvps"] = equity / shares
     out["equity"] = equity
@@ -68,6 +72,8 @@ def _add_nopat_fcf(w: pd.DataFrame) -> pd.DataFrame:
     w["tax_rate"] = rate
     w["nopat"] = _col(w, "operating_income").fillna(pretax) * (1 - rate)
     w["fcf"] = _col(w, "operating_cash_flow") - _col(w, "capex")
+    # EBITDA = operating profit + depreciation and amortization; Yahoo's own figure where that is missing
+    w["ebitda"] = (_col(w, "operating_income") + _col(w, "depreciation")).fillna(_col(w, "ebitda_reported"))
     return w
 
 
@@ -98,9 +104,10 @@ def quarterly(statements: pd.DataFrame, manual: pd.DataFrame) -> pd.DataFrame:
     w = _add_nopat_fcf(w.reindex(full))
     ttm = pd.DataFrame({m: _col(w, m).rolling(4, min_periods=4).sum() for m in FLOW_METRICS})
     out = _derive(w, ttm).add_suffix("_ttm")
-    for m in ["revenue", "eps_diluted", "net_income", "fcf", "nopat", "operating_cash_flow", "capex", "dividends_paid"]:
+    for m in ["revenue", "eps_diluted", "net_income", "fcf", "nopat", "operating_cash_flow", "capex", "dividends_paid",
+              "ebitda"]:
         out[m] = _col(w, m)  # the quarter's own value
-    for m in ["total_debt", "cash", "equity", "shares_outstanding"]:
+    for m in ["total_debt", "cash", "equity", "shares_outstanding", "minority_interest", "preferred_equity"]:
         out[m] = _col(w, m)
         out = out.drop(columns=f"{m}_ttm", errors="ignore")
     out["bvps"] = out.pop("bvps_ttm")
@@ -183,7 +190,8 @@ def daily(prices: pd.DataFrame, quarterly_df: pd.DataFrame, manual_daily: pd.Dat
         return prices
     d = prices.sort_index().copy()
     cols = ["eps_diluted_ttm", "revenue_ttm", "bvps", "shares_outstanding",
-            "dividends_per_share_ttm", "payout_ratio_ttm"]
+            "dividends_per_share_ttm", "payout_ratio_ttm", "ebitda_ttm", "fcf_ttm",
+            "total_debt", "cash", "minority_interest", "preferred_equity"]
     dates = d.reset_index()[["date"]]
     basis = pd.DataFrame(index=d.index, columns=cols, dtype=float)
     if not quarterly_df.empty:
@@ -192,14 +200,16 @@ def daily(prices: pd.DataFrame, quarterly_df: pd.DataFrame, manual_daily: pd.Dat
     if annual_df is not None and not annual_df.empty:
         a = annual_df.rename(columns={"eps_diluted": "eps_diluted_ttm", "revenue": "revenue_ttm",
                                       "dividends_per_share": "dividends_per_share_ttm",
-                                      "payout_ratio": "payout_ratio_ttm"})
+                                      "payout_ratio": "payout_ratio_ttm", "ebitda": "ebitda_ttm",
+                                      "fcf": "fcf_ttm"})
         a = a.assign(available=[pd.Timestamp(f"{y}-12-31") + ANNUAL_REPORTING_LAG for y in a.index])
         yearly = _as_of(dates, a[["available"] + [c for c in cols if c in a]]).reindex(columns=cols)
         basis = basis.combine_first(yearly)
     basis = basis.apply(pd.to_numeric, errors="coerce")
     if fx is not None and not fx.empty:
         rate = fx.sort_index().reindex(d.index, method="ffill")
-        for col in ["eps_diluted_ttm", "revenue_ttm", "bvps", "dividends_per_share_ttm"]:
+        for col in ["eps_diluted_ttm", "revenue_ttm", "bvps", "dividends_per_share_ttm", "ebitda_ttm", "fcf_ttm",
+                    "total_debt", "cash", "minority_interest", "preferred_equity"]:
             basis[col] = basis[col] * rate
     if adr_ratio and adr_ratio != 1:
         for col in ["eps_diluted_ttm", "bvps", "dividends_per_share_ttm"]:
@@ -216,6 +226,12 @@ def daily(prices: pd.DataFrame, quarterly_df: pd.DataFrame, manual_daily: pd.Dat
     for name, values in calc.items():
         d[f"{name}_calc"] = values
     d["market_cap"] = close * basis["shares_outstanding"]
+    # Enterprise value: what buying the whole company costs (you take on its debt and keep its cash)
+    ev = (d["market_cap"] + basis["total_debt"].fillna(0) + basis["minority_interest"].fillna(0)
+          + basis["preferred_equity"].fillna(0) - basis["cash"].fillna(0))
+    d["enterprise_value"] = ev.where(d["market_cap"].notna())
+    d["ebitda_ev"] = basis["ebitda_ttm"] / ev.where(ev > 0)
+    d["fcf_yield"] = basis["fcf_ttm"] / d["market_cap"].where(d["market_cap"] > 0)
     for name in ["trailing_pe", "forward_pe", "peg_5y", "price_sales", "price_book",
                  "trailing_div_yield", "forward_div_yield", "payout_ratio"]:
         yahoo, calc_col = _col(d, f"{name}_yahoo"), _col(d, f"{name}_calc")

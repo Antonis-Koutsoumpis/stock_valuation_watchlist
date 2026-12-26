@@ -54,6 +54,28 @@ DAILY = {
         "The share of profit paid out as dividends. 30% = 30 of every 100 earned.",
         "Daily (changes when new results are published)", percent=True),
     "market_cap": Metric("Market cap", "Total value of the company on the stock market: price × shares.", "Daily"),
+    "ebitda_ev": Metric(
+        "EBITDA / EV",
+        "Operating profit before interest, taxes, depreciation and amortization (EBITDA, last 12 months) ÷ "
+        "enterprise value (EV = market cap + debt + minority interest + preferred shares − cash). "
+        "How much raw profit you get for the price of the whole company, debt included; it is the inverse of "
+        "the common EV/EBITDA multiple. For buying: HIGHER is better (10% = the company earns a tenth of its "
+        "price each year before interest and taxes). In James O'Shaughnessy's study (What Works on Wall Street, "
+        "1964–2009) the 10% of stocks with the highest EBITDA/EV returned 16.6% a year, the best of all value "
+        "measures, and the lowest 10% returned 5.3%. Not meaningful for banks and insurers, whose debt is "
+        "their raw material.",
+        "Daily (price changes daily, EBITDA every quarter)", percent=True),
+    "fcf_yield": Metric(
+        "FCF / Market cap (FCF yield)",
+        "Free cash flow of the last 12 months ÷ market cap: the cash the business produced for its owners per "
+        "unit of price. A simpler stand-in for EBITDA/EV that leaves out debt and cash. For buying: HIGHER is "
+        "better (5% = 5 of free cash a year for every 100 paid). Negative when free cash flow is negative.",
+        "Daily (price changes daily, free cash flow every quarter)", percent=True),
+    "enterprise_value": Metric(
+        "Enterprise value (EV)",
+        "What buying the whole company would cost: market cap + debt + minority interest + preferred shares "
+        "− cash. The buyer takes on the debt and keeps the cash.",
+        "Daily"),
     # Whole US market (S&P 500 page only)
     "cape": Metric(
         "CAPE (Shiller P/E)",
@@ -105,6 +127,11 @@ QUARTERLY = {
         "The cash left over for the owners.",
         "Quarterly"),
     "fcf_ttm": Metric("Free cash flow (TTM)", "Free cash flow over the last 4 quarters.", "Quarterly"),
+    "ebitda_ttm": Metric(
+        "EBITDA (TTM)",
+        "Earnings before interest, taxes, depreciation and amortization over the last 4 quarters: operating "
+        "profit + depreciation and amortization. Raw profitability, before financing and accounting choices.",
+        "Quarterly"),
     "roic_ttm": Metric(
         "ROIC (TTM)",
         "Return on invested capital: after-tax operating profit of the last 12 months ÷ (debt + equity). "
