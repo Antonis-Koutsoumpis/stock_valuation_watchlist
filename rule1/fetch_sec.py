@@ -17,7 +17,8 @@ _cik_cache: dict[str, str] = {}
 # Our metric -> us-gaap concepts in priority order. Companies switch concepts over
 # the years (e.g. SalesRevenueNet before 2018), so lower-priority concepts fill gaps.
 DURATION_CONCEPTS = {
-    "revenue": ["RevenueFromContractWithCustomerExcludingAssessedTax", "Revenues", "SalesRevenueNet"],
+    "revenue": ["RevenueFromContractWithCustomerExcludingAssessedTax", "Revenues", "SalesRevenueNet",
+                "RevenuesNetOfInterestExpense"],  # banks and card issuers (American Express, SoFi)
     "net_income": ["NetIncomeLoss"],
     "eps_diluted": ["EarningsPerShareDiluted"],
     "operating_income": ["OperatingIncomeLoss"],
