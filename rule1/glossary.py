@@ -71,6 +71,25 @@ DAILY = {
         "unit of price. A simpler stand-in for EBITDA/EV that leaves out debt and cash. For buying: HIGHER is "
         "better (5% = 5 of free cash a year for every 100 paid). Negative when free cash flow is negative.",
         "Daily (price changes daily, free cash flow every quarter)", percent=True),
+    "price_cash_flow": Metric(
+        "Price/Cash flow",
+        "Market cap ÷ operating cash flow of the last 12 months: what you pay for each unit of cash the "
+        "business brings in. Harder to flatter with accounting than earnings. For buying: LOWER is better. "
+        "Empty when operating cash flow is negative.",
+        "Daily (price changes daily, cash flow every quarter)"),
+    "buyback_yield": Metric(
+        "Buyback yield",
+        "Share of the company's shares bought back over the last 12 months: 1 − shares now ÷ shares a year "
+        "ago. 3% = 3 of every 100 shares disappeared, so each remaining share owns more of the company. "
+        "Negative = new shares were issued (dilution). For buying: HIGHER is better.",
+        "Daily (changes when new results are published)", percent=True),
+    "shareholder_yield": Metric(
+        "Shareholder yield",
+        "Dividend yield + buyback yield: everything the company returned to its owners over the last 12 "
+        "months, as cash dividends or by buying back shares. Example: a $40 share paying $1 a year (2.5%) "
+        "whose company cut its shares from 1,000,000 to 900,000 (10%) has a shareholder yield of 12.5%. "
+        "From James O'Shaughnessy's What Works on Wall Street. For buying: HIGHER is better.",
+        "Daily (price changes daily, dividends and shares every quarter)", percent=True),
     "enterprise_value": Metric(
         "Enterprise value (EV)",
         "What buying the whole company would cost: market cap + debt + minority interest + preferred shares "

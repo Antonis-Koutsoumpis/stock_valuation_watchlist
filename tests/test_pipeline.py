@@ -410,10 +410,13 @@ def test_ebitda_ev_and_fcf_yield():
 def test_shares_in_another_unit():
     from rule1 import metrics
     # Berkshire-like: shares outstanding counted in Class A (1 A = 1,500 B), EPS per B share
-    w = pd.DataFrame({"shares_outstanding": [1.4e6, 1.4e6], "diluted_shares": [2.1e9, np.nan]}, index=["2026Q2", "2026Q3"])
+    w = pd.DataFrame({"shares_outstanding": [1.4e6, 1.4e6], "diluted_shares": [2.1e9, np.nan],
+                      "net_income": [21e9, 22e9], "eps_diluted": [10.0, 10.5]}, index=["2026Q2", "2026Q3"])
     assert list(metrics._shares(w)) == [2.1e9, 2.1e9]
-    w = pd.DataFrame({"shares_outstanding": [100.0], "diluted_shares": [102.0]}, index=["2026Q3"])
-    assert metrics._shares(w).iloc[0] == 100.0
+    # diluted count filed in millions (McDonald's): shares outstanding stay
+    w = pd.DataFrame({"shares_outstanding": [7.1e8], "diluted_shares": [711.1], "net_income": [2.2e9],
+                      "eps_diluted": [3.1]}, index=["2026Q3"])
+    assert metrics._shares(w).iloc[0] == 7.1e8
 
 
 def test_sec_revenue_takes_the_total():

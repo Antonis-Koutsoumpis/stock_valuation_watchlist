@@ -210,6 +210,7 @@ const SP = {
 let BEARS = [];   // S&P 500 bear markets, from data/bear_markets.json (rule1/bear_markets.py)
 let ST = null;   // loaded stock
 let CONDITIONS = null;
+let RANK_BY = null;   // O'Shaughnessy tab: [{ metric, period }]
 
 /* ---------------- Plotly ---------------- */
 function themeLayout(extra = {}) {
@@ -765,16 +766,91 @@ function renderScreener() {
   draw(); apply();
 }
 
+/* ---------------- O'Shaughnessy ranking ---------------- */
+const OSH_DEFAULT = ["Price/Book", "Price/Cash flow", "Trailing P/E", "Price/Sales", "EBITDA / EV", "Shareholder yield"];
+const OSH_HELP = `<details class="panel"><summary>How this works</summary><div class="prose">
+  <p>This ranking comes from James O'Shaughnessy's book <i>What Works on Wall Street</i>, as described in Jason Kelly's
+  <i>The Neatest Little Guide to Stock Market Investing</i>. O'Shaughnessy tested which measures picked winning stocks
+  using US market data from 1926 to 2009. Cheap stocks did best, and combining several measures of "cheap" worked better
+  than any single one. He calls the combination of these six measures <b>Value Factor Two</b>: price-to-book,
+  price-to-cash-flow, price-to-earnings, price-to-sales, EBITDA/EV and shareholder yield (dividends plus share buybacks).</p>
+  <p><b>How the score works.</b> For each measure, every stock gets a score from 1 to 100. The best value gets 100 and the
+  worst gets 1. For price ratios (P/E, P/B, …) low is best, because you pay less for what you get. For EBITDA/EV and
+  shareholder yield, high is best. A stock with no value for a measure, for example no P/E because it makes a loss, gets
+  50. The scores are added up, the stocks are sorted by their total, and they are split into ten equal groups (deciles).
+  Decile 1 is the best tenth.</p>
+  <p><b>A simple example</b> with three stocks and two measures: A has P/E 10 and P/B 1, B has P/E 20 and P/B 3, C has
+  P/E 30 and P/B 2. On P/E, A gets 100, B 50 and C 1. On P/B, A gets 100, C 50 and B 1. Totals: A 200, C 51, B 51. A ranks
+  first because it is the cheapest on both.</p>
+  <p>In the book, the best decile by Value Factor Two beat the market by a wide margin over decades, and the worst decile
+  did poorly. Here the ranking only compares the stocks in this watchlist, not the whole market. Add or remove measures
+  to make your own mix. A good rank means "cheap compared with the others", not "a good business": check it against the
+  Rule #1 numbers.</p></div></details>`;
+function renderRanking() {
+  const page = $("#page-ranking"), F = G.screener.filters;
+  if (!RANK_BY) RANK_BY = OSH_DEFAULT.filter((m) => F[m]).map((metric) => ({ metric, period: "Latest" }));
+  const table = SCREENER.rows.map((r) => Object.fromEntries(SCREENER.columns.map((c, i) => [c, r[i]])));
+  page.innerHTML = `<h2 class="section">O'Shaughnessy stock picking</h2>
+    <p class="prose">Ranks the watchlist stocks on several measures at once. By default it uses the six value measures James O'Shaughnessy found worked best. Add or remove measures, and the ranking updates right away.</p>
+    ${OSH_HELP}<div id="rankBy"></div><button class="btn" id="addRank">➕ Add measure</button> <button class="btn ghost" id="resetRank">Reset to O'Shaughnessy's six</button>
+    <p class="caption" id="rankCount"></p><div id="rankTable"></div><p class="caption">Values are recalculated with every daily update.</p>`;
+  const colOf = (m) => { const p = F[m.metric].periods; return p[m.period] || Object.values(p)[0]; };
+  const draw = () => {
+    const box = $("#rankBy"); box.innerHTML = "";
+    RANK_BY.forEach((m, i) => {
+      const f = F[m.metric], periods = Object.keys(f.periods);
+      if (!periods.includes(m.period)) m.period = periods.includes("5y") ? "5y" : periods[0];
+      const row = document.createElement("div"); row.className = "cond rank";
+      row.innerHTML = `<select class="metric" aria-label="Measure">${Object.keys(F).map((k) => `<option ${k === m.metric ? "selected" : ""}>${esc(k)}</option>`).join("")}</select>
+        <select aria-label="Period" ${periods.length === 1 ? "disabled" : ""}>${periods.map((p) => `<option ${p === m.period ? "selected" : ""}>${p}</option>`).join("")}</select>
+        <span class="caption"><abbr title="${esc(f.help)}">${f.lower_better ? "Lower is better" : "Higher is better"}</abbr></span>
+        <button class="btn ghost" aria-label="Remove measure">✕</button>`;
+      const [ms, ps] = row.querySelectorAll("select");
+      ms.onchange = () => { m.metric = ms.value; draw(); apply(); };
+      ps.onchange = () => { m.period = ps.value; apply(); };
+      row.querySelector("button").onclick = () => { RANK_BY.splice(i, 1); draw(); apply(); };
+      box.appendChild(row);
+    });
+  };
+  const apply = () => {
+    // Score 1–100 per measure (best = 100, missing = 50), summed, then split into deciles.
+    const total = table.map(() => 0);
+    for (const m of RANK_BY) {
+      const col = colOf(m), sign = F[m.metric].lower_better ? -1 : 1;
+      const have = table.map((r, i) => [i, r[col]]).filter(([, v]) => isNum(v)).sort((a, b) => sign * (a[1] - b[1]));
+      const score = table.map(() => 50);
+      have.forEach(([i], k) => { score[i] = have.length > 1 ? 1 + 99 * k / (have.length - 1) : 100; });
+      score.forEach((s, i) => { total[i] += s; });
+    }
+    const order = table.map((r, i) => i).sort((a, b) => total[b] - total[a]);
+    const head = ["Rank", "Ticker", "Name", "Decile", "Score", ...RANK_BY.map((m) => (Object.keys(F[m.metric].periods).length > 1 ? `${m.metric} (${m.period})` : m.metric))];
+    const helps = { Score: "Sum of the 1–100 scores of all measures. Higher = better on more measures.", Decile: "1 = the best tenth of the list, 10 = the worst tenth." };
+    RANK_BY.forEach((m, i) => { helps[head[5 + i]] = F[m.metric].help; });
+    const body = order.map((i, k) => { const r = table[i]; return [k + 1, r.ticker, r.name, Math.floor(k / order.length * 10) + 1, nf(0).format(total[i]),
+      ...RANK_BY.map((m) => { const v = r[colOf(m)]; return isNum(v) ? (F[m.metric].percent ? nf(1).format(v * 100) + "%" : nf(2).format(v)) : ""; })]; });
+    $("#rankCount").textContent = RANK_BY.length ? `${order.length} stocks ranked on ${RANK_BY.length} measure${RANK_BY.length > 1 ? "s" : ""}. Click a row to open the stock.` : "Add at least one measure.";
+    $("#rankTable").innerHTML = RANK_BY.length ? dataTable(head, body, helps) : "";
+    $("#rankTable").querySelectorAll("tr").forEach((tr, i) => { if (i === 0) return; const t = body[i - 1][1]; tr.style.cursor = "pointer"; tr.title = `Open ${t}`; tr.onclick = () => { showPage("stock"); selectStock(t); }; });
+  };
+  $("#addRank").onclick = () => { RANK_BY.push({ metric: "ROIC", period: "5y" }); draw(); apply(); };
+  $("#resetRank").onclick = () => { RANK_BY = null; renderRanking(); };
+  draw(); apply();
+}
+
 /* ---------------- navigation ---------------- */
 function showPage(page) {
   SP.page = page;
   document.querySelectorAll(".tabs button").forEach((b) => b.setAttribute("aria-selected", b.dataset.page === page));
-  $("#page-stock").hidden = page !== "stock"; $("#page-screener").hidden = page !== "screener";
+  for (const p of ["stock", "screener", "ranking"]) $(`#page-${p}`).hidden = page !== p;
   $("#settings").hidden = page !== "stock"; $("#menuBtn").style.visibility = page === "stock" ? "" : "hidden";
   if (page === "screener") {
     $("#title").textContent = "Screener";
     try { history.replaceState(null, "", "#screener"); } catch (e) { /* ignore */ }
     renderScreener();
+  } else if (page === "ranking") {
+    $("#title").textContent = "O'Shaughnessy stock picking";
+    try { history.replaceState(null, "", "#ranking"); } catch (e) { /* ignore */ }
+    renderRanking();
   } else if (ST) { $("#title").textContent = `${ST.name} (${SP.ticker})`; try { history.replaceState(null, "", `#stock=${encodeURIComponent(SP.ticker)}`); } catch (e) { /* ignore */ } }
 }
 function openSettings(open) {
@@ -825,9 +901,10 @@ async function init() {
   $("#closeSettings").onclick = $("#backdrop").onclick = $("#applySettings").onclick = () => openSettings(false);
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") openSettings(false); });
   $("#loading").hidden = true;
-  showPage(hash === "screener" ? "screener" : "stock");
+  const start = ["screener", "ranking"].includes(hash) ? hash : "stock";
+  showPage(start);
   await selectStock(ticker);
-  if (hash === "screener") showPage("screener");
+  if (start !== "stock") showPage(start);
 }
 init().catch((e) => { console.error(e); $("#loading").textContent = "Could not load the data. Check your connection and reload the page."; });
 

@@ -105,7 +105,8 @@ def glossary() -> dict:
         "methods": valuation.METHODS, "assumptions": asdict(valuation.Assumptions()),
         "market_tickers": sorted(market.MARKET_TICKERS), "market_columns": market.COLUMNS,
         "etf_names": market.ETF_NAMES,
-        "screener": {"filters": {k: {"help": f.help, "periods": f.periods, "percent": f.percent}
+        "screener": {"filters": {k: {"help": f.help, "periods": f.periods, "percent": f.percent,
+                                     "lower_better": f.lower_better}
                                  for k, f in screener.FILTERS.items()},
                      "periods": screener.PERIODS, "operators": list(screener.OPERATORS),
                      "default_conditions": screener.DEFAULT_CONDITIONS.to_dict("records")},

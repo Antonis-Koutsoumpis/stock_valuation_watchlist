@@ -261,7 +261,8 @@ th { background: var(--bg); font-weight: 600; }
 .checklist .check.disabled { opacity: 0.45; }
 .cond { display: grid; grid-template-columns: 2fr 1fr 0.8fr 1fr auto; gap: 0.4rem; align-items: center; margin: 0.35rem 0; }
 .cond select, .cond input { width: 100%; padding: 0.45rem; font: inherit; font-size: 0.88rem; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--text); }
-@media (max-width: 600px) { .cond { grid-template-columns: 1fr 1fr; } .cond .metric { grid-column: 1 / -1; } }
+.cond.rank { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) 9rem auto; }
+@media (max-width: 600px) { .cond { grid-template-columns: 1fr 1fr; } .cond.rank { grid-template-columns: 1fr auto auto; } .cond .metric { grid-column: 1 / -1; } }
 .legend-help { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; font-size: 0.85rem; }
 .legend-help details { max-width: 30rem; }
 .legend-help summary { cursor: pointer; font-weight: 600; }

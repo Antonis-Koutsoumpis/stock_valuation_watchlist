@@ -38,12 +38,15 @@ def _col(df, name):
 def _shares(w: pd.DataFrame) -> pd.Series:
     """Shares outstanding, in the same unit as EPS. Some companies count their shares in another
     unit than the traded share: Berkshire in Class A shares (1 A = 1,500 B), TSMC in ordinary shares
-    (1 ADR = 5). Their diluted share count (from EPS) is in the traded unit, so where the two differ
-    more than 3 times, the diluted count is used."""
+    (1 ADR = 5). Where profit ÷ shares outstanding is far from EPS but profit ÷ diluted shares
+    matches it, the diluted count is used. (Checking against EPS also skips filings that give the
+    diluted count in millions, such as McDonald's.)"""
     out, dil = _col(w, "shares_outstanding").astype(float), _col(w, "diluted_shares").astype(float)
-    ratio = (out / dil).ffill().bfill()
-    other_unit = (ratio > 3) | (ratio < 1 / 3)
-    return dil.ffill().where(other_unit, out).fillna(dil)
+    ni, eps = _col(w, "net_income").astype(float), _col(w, "eps_diluted").astype(float)
+    near = lambda shares: ((ni / shares) / eps).between(0.67, 1.5)
+    known = (eps.abs() > 0) & ni.notna() & out.notna() & dil.notna()
+    use_dil = (~near(out) & near(dil)).astype(float).where(known).ffill().bfill().fillna(0).astype(bool)
+    return dil.ffill().where(use_dil, out).fillna(dil)
 
 
 def _derive(w: pd.DataFrame, flows: pd.DataFrame) -> pd.DataFrame:
@@ -59,6 +62,7 @@ def _derive(w: pd.DataFrame, flows: pd.DataFrame) -> pd.DataFrame:
     out["nopat"] = flows["nopat"]
     out["fcf"] = flows["fcf"]
     out["ebitda"] = flows["ebitda"]
+    out["operating_cash_flow"] = flows["operating_cash_flow"]
     out["minority_interest"] = _col(w, "minority_interest")
     out["preferred_equity"] = _col(w, "preferred_equity")
     out["roic"] = flows["nopat"] / (debt + equity)
@@ -121,6 +125,7 @@ def quarterly(statements: pd.DataFrame, manual: pd.DataFrame) -> pd.DataFrame:
     for m in ["total_debt", "cash", "equity", "shares_outstanding", "minority_interest", "preferred_equity"]:
         out[m] = _shares(w) if m == "shares_outstanding" else _col(w, m)
         out = out.drop(columns=f"{m}_ttm", errors="ignore")
+    out["buyback_yield_ttm"] = buyback_yield(out["shares_outstanding"], 4)
     out["bvps"] = out.pop("bvps_ttm")
     out["net_debt"] = out.pop("net_debt_ttm")
     out["period_end"] = [quarter_end(p) for p in out.index]
@@ -151,10 +156,19 @@ def annual(statements_q: pd.DataFrame, statements_a: pd.DataFrame, manual: pd.Da
     w = _add_nopat_fcf(w.reindex(full))
     flows = pd.DataFrame({m: _col(w, m) for m in FLOW_METRICS})
     out = _apply_manual(_derive(w, flows), manual, _is_year)
+    out["buyback_yield"] = buyback_yield(out["shares_outstanding"], 1)
     for m in RULE1_METRICS:
         for n in range(1, 11):
             out[f"{m}_cagr_{n}y"] = cagr(out[m], n)
     return out.dropna(how="all")
+
+
+def buyback_yield(shares: pd.Series, periods: int) -> pd.Series:
+    """Share of the stock bought back over the period: 1 − shares now ÷ shares a year ago
+    (negative = new shares issued). Changes over 50% are left out: usually a split or a
+    change in how shares are counted, not a buyback."""
+    change = 1 - shares / shares.shift(periods)
+    return change.where(change.abs() <= 0.5)
 
 
 def cagr(series: pd.Series, years: int) -> pd.Series:
@@ -202,7 +216,8 @@ def daily(prices: pd.DataFrame, quarterly_df: pd.DataFrame, manual_daily: pd.Dat
     d = prices.sort_index().copy()
     cols = ["eps_diluted_ttm", "revenue_ttm", "bvps", "shares_outstanding",
             "dividends_per_share_ttm", "payout_ratio_ttm", "ebitda_ttm", "fcf_ttm",
-            "total_debt", "cash", "minority_interest", "preferred_equity"]
+            "total_debt", "cash", "minority_interest", "preferred_equity",
+            "operating_cash_flow_ttm", "buyback_yield_ttm"]
     dates = d.reset_index()[["date"]]
     basis = pd.DataFrame(index=d.index, columns=cols, dtype=float)
     if not quarterly_df.empty:
@@ -212,7 +227,8 @@ def daily(prices: pd.DataFrame, quarterly_df: pd.DataFrame, manual_daily: pd.Dat
         a = annual_df.rename(columns={"eps_diluted": "eps_diluted_ttm", "revenue": "revenue_ttm",
                                       "dividends_per_share": "dividends_per_share_ttm",
                                       "payout_ratio": "payout_ratio_ttm", "ebitda": "ebitda_ttm",
-                                      "fcf": "fcf_ttm"})
+                                      "fcf": "fcf_ttm", "operating_cash_flow": "operating_cash_flow_ttm",
+                                      "buyback_yield": "buyback_yield_ttm"})
         a = a.assign(available=[pd.Timestamp(f"{y}-12-31") + ANNUAL_REPORTING_LAG for y in a.index])
         yearly = _as_of(dates, a[["available"] + [c for c in cols if c in a]]).reindex(columns=cols)
         basis = basis.combine_first(yearly)
@@ -220,7 +236,7 @@ def daily(prices: pd.DataFrame, quarterly_df: pd.DataFrame, manual_daily: pd.Dat
     if fx is not None and not fx.empty:
         rate = fx.sort_index().reindex(d.index, method="ffill")
         for col in ["eps_diluted_ttm", "revenue_ttm", "bvps", "dividends_per_share_ttm", "ebitda_ttm", "fcf_ttm",
-                    "total_debt", "cash", "minority_interest", "preferred_equity"]:
+                    "total_debt", "cash", "minority_interest", "preferred_equity", "operating_cash_flow_ttm"]:
             basis[col] = basis[col] * rate
     if adr_ratio and adr_ratio != 1:
         for col in ["eps_diluted_ttm", "bvps", "dividends_per_share_ttm"]:
@@ -245,17 +261,22 @@ def daily(prices: pd.DataFrame, quarterly_df: pd.DataFrame, manual_daily: pd.Dat
     # money): the ratio would explode, so it is left out there
     d["ebitda_ev"] = basis["ebitda_ttm"] / ev.where(ev > 0.25 * d["market_cap"])
     d["fcf_yield"] = basis["fcf_ttm"] / d["market_cap"].where(d["market_cap"] > 0)
+    ocf = basis["operating_cash_flow_ttm"]
+    d["price_cash_flow"] = d["market_cap"] / ocf.where(ocf > 0)
+    d["buyback_yield"] = basis["buyback_yield_ttm"]
     for name in ["trailing_pe", "forward_pe", "peg_5y", "price_sales", "price_book",
                  "trailing_div_yield", "forward_div_yield", "payout_ratio"]:
         yahoo, calc_col = _col(d, f"{name}_yahoo"), _col(d, f"{name}_calc")
+        # Yahoo divides a price in one currency by book value, sales or dividends in the reporting
+        # currency for stocks that report in another one (TSMC, SAP: P/B about 65 instead of 6–9; TSMC
+        # dividend yield 8%), and counts Berkshire's book value per Class A share (P/B 0.001).
+        # Our own figure is used there.
+        if name in ("price_sales", "price_book", "trailing_div_yield") and fx is not None and not fx.empty:
+            yahoo = yahoo.where(calc_col.isna())
         if name in ("price_sales", "price_book"):
-            # Yahoo divides a price in one currency by book value or sales in the reporting currency for
-            # stocks that report in another one (TSMC, SAP: P/B about 65 instead of 6–9), and counts
-            # Berkshire's book value per Class A share (P/B 0.001). Our own figure is used there.
-            if fx is not None and not fx.empty:
-                yahoo = yahoo.where(calc_col.isna())
             yahoo = yahoo.where(~((yahoo >= 0) & (yahoo < 0.01)))
         d[name] = yahoo.combine_first(calc_col)
+    d["shareholder_yield"] = d["trailing_div_yield"].fillna(0) + d["buyback_yield"]
     for r in manual_daily.itertuples():
         d.loc[pd.Timestamp(r.date), r.metric] = r.value
     return d.sort_index()

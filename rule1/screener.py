@@ -21,6 +21,7 @@ class Filter:
     help: str
     periods: dict  # period label -> summary column
     percent: bool = False
+    lower_better: bool = False  # for ranking (O'Shaughnessy tab): low values score high
 
 
 def _years(fmt: str) -> dict:
@@ -34,24 +35,27 @@ FILTERS = {
     **{f"{label} growth": Filter(f"{label} growth per year over the last N years (CAGR). {CAGR_HELP}",
                                  _years(f"{key}_cagr_{{n}}y"), percent=True)
        for key, label in GROWTH.items()},
-    "Trailing P/E": Filter(DAILY["trailing_pe"].help, {"Latest": "trailing_pe"}),
-    "Forward P/E": Filter(DAILY["forward_pe"].help, {"Latest": "forward_pe"}),
-    "Price/Book": Filter(DAILY["price_book"].help, {"Latest": "price_book"}),
+    "Trailing P/E": Filter(DAILY["trailing_pe"].help, {"Latest": "trailing_pe"}, lower_better=True),
+    "Forward P/E": Filter(DAILY["forward_pe"].help, {"Latest": "forward_pe"}, lower_better=True),
+    "Price/Book": Filter(DAILY["price_book"].help, {"Latest": "price_book"}, lower_better=True),
+    "Price/Sales": Filter(DAILY["price_sales"].help, {"Latest": "price_sales"}, lower_better=True),
+    "Price/Cash flow": Filter(DAILY["price_cash_flow"].help, {"Latest": "price_cash_flow"}, lower_better=True),
+    "Shareholder yield": Filter(DAILY["shareholder_yield"].help, {"Latest": "shareholder_yield"}, percent=True),
     "EBITDA / EV": Filter(DAILY["ebitda_ev"].help, {"Latest": "ebitda_ev"}, percent=True),
     "FCF / Market cap": Filter(DAILY["fcf_yield"].help, {"Latest": "fcf_yield"}, percent=True),
     "Dividend yield": Filter(DAILY["trailing_div_yield"].help, {"Latest": "trailing_div_yield"}, percent=True),
-    "Net Debt / FCF": Filter(QUARTERLY["net_debt_fcf_ttm"].help, {"Latest": "net_debt_fcf_ttm"}),
+    "Net Debt / FCF": Filter(QUARTERLY["net_debt_fcf_ttm"].help, {"Latest": "net_debt_fcf_ttm"}, lower_better=True),
     "BVPS": Filter(QUARTERLY["bvps"].help, {"Latest": "bvps"}),
     "Price": Filter(DAILY["close"].help, {"Latest": "close"}),
     "Price / DCF middle": Filter("Price ÷ DCF middle from the sites you entered (the calculated value until "
                                  "you enter some). "
                                  "Below 1 = the share trades below its estimated value.",
-                                 {"Latest": "price_to_dcf"}),
+                                 {"Latest": "price_to_dcf"}, lower_better=True),
     "Price / calculated value": Filter("Price ÷ the middle calculated value (default assumptions: 10 growth years, "
                                        "10% discount rate). Below 1 = the share trades below it.",
-                                       {"Latest": "price_to_calc"}),
+                                       {"Latest": "price_to_calc"}, lower_better=True),
     "Price / Margin of Safety": Filter("Price ÷ the Rule #1 Margin of Safety price. At or below 1 = Phil Town's "
-                                       "buy zone.", {"Latest": "price_to_mos"}),
+                                       "buy zone.", {"Latest": "price_to_mos"}, lower_better=True),
 }
 PERIODS = ["Latest", *[f"{n}y" for n in YEARS]]
 
@@ -73,7 +77,8 @@ def _last(df: pd.DataFrame, col: str):
 
 def summary_row(daily: pd.DataFrame, quarterly: pd.DataFrame, annual: pd.DataFrame, dcf: pd.DataFrame) -> dict:
     row = {c: _last(daily, c) for c in ["close", "trailing_pe", "forward_pe", "price_book", "trailing_div_yield",
-                                     "ebitda_ev", "fcf_yield"]}
+                                     "ebitda_ev", "fcf_yield", "price_sales", "price_cash_flow",
+                                     "shareholder_yield"]}
     row.update({c: _last(quarterly, c) for c in ["roic_ttm", "bvps", "net_debt_fcf_ttm"]})
     roic = annual["roic"].dropna() if "roic" in annual else pd.Series(dtype=float)
     for n in YEARS:
