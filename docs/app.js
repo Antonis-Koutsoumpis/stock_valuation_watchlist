@@ -211,6 +211,7 @@ let BEARS = [];   // S&P 500 bear markets, from data/bear_markets.json (rule1/be
 let ST = null;   // loaded stock
 let CONDITIONS = null;
 let RANK_BY = null;   // O'Shaughnessy tab: [{ metric, period }]
+let RANK_SORT = { col: 0, dir: 1 };   // table column and direction (1 = ascending)
 
 /* ---------------- Plotly ---------------- */
 function themeLayout(extra = {}) {
@@ -777,7 +778,7 @@ const OSH_HELP = `<details class="panel"><summary>How this works</summary><div c
   <p><b>How the score works.</b> For each measure, every stock gets a score from 1 to 100. The best value gets 100 and the
   worst gets 1. For price ratios (P/E, P/B, …) low is best, because you pay less for what you get. For EBITDA/EV and
   shareholder yield, high is best. A stock with no value for a measure, for example no P/E because it makes a loss, gets
-  50. The scores are added up, the stocks are sorted by their total, and they are split into ten equal groups (deciles).
+  50. A negative price ratio, such as a negative price-to-book after years of large buybacks, counts as the worst. The scores are added up, the stocks are sorted by their total, and they are split into ten equal groups (deciles).
   Decile 1 is the best tenth.</p>
   <p><b>A simple example</b> with three stocks and two measures: A has P/E 10 and P/B 1, B has P/E 20 and P/B 3, C has
   P/E 30 and P/B 2. On P/E, A gets 100, B 50 and C 1. On P/B, A gets 100, C 50 and B 1. Totals: A 200, C 51, B 51. A ranks
@@ -817,20 +818,29 @@ function renderRanking() {
     const total = table.map(() => 0);
     for (const m of RANK_BY) {
       const col = colOf(m), sign = F[m.metric].lower_better ? -1 : 1;
-      const have = table.map((r, i) => [i, r[col]]).filter(([, v]) => isNum(v)).sort((a, b) => sign * (a[1] - b[1]));
+      // A negative price ratio (negative book value, e.g. after big buybacks) is not cheap: it ranks last.
+      const have = table.map((r, i) => [i, sign < 0 && r[col] <= 0 ? Infinity : r[col]]).filter(([, v]) => isNum(v) || v === Infinity)
+        .sort((a, b) => (a[1] === b[1] ? 0 : sign * (a[1] < b[1] ? -1 : 1)));
       const score = table.map(() => 50);
       have.forEach(([i], k) => { score[i] = have.length > 1 ? 1 + 99 * k / (have.length - 1) : 100; });
       score.forEach((s, i) => { total[i] += s; });
     }
     const order = table.map((r, i) => i).sort((a, b) => total[b] - total[a]);
-    const head = ["Rank", "Ticker", "Name", "Decile", "Score", ...RANK_BY.map((m) => (Object.keys(F[m.metric].periods).length > 1 ? `${m.metric} (${m.period})` : m.metric))];
-    const helps = { Score: "Sum of the 1–100 scores of all measures. Higher = better on more measures.", Decile: "1 = the best tenth of the list, 10 = the worst tenth." };
-    RANK_BY.forEach((m, i) => { helps[head[5 + i]] = F[m.metric].help; });
-    const body = order.map((i, k) => { const r = table[i]; return [k + 1, r.ticker, r.name, Math.floor(k / order.length * 10) + 1, nf(0).format(total[i]),
-      ...RANK_BY.map((m) => { const v = r[colOf(m)]; return isNum(v) ? (F[m.metric].percent ? nf(1).format(v * 100) + "%" : nf(2).format(v)) : ""; })]; });
-    $("#rankCount").textContent = RANK_BY.length ? `${order.length} stocks ranked on ${RANK_BY.length} measure${RANK_BY.length > 1 ? "s" : ""}. Click a row to open the stock.` : "Add at least one measure.";
-    $("#rankTable").innerHTML = RANK_BY.length ? dataTable(head, body, helps) : "";
-    $("#rankTable").querySelectorAll("tr").forEach((tr, i) => { if (i === 0) return; const t = body[i - 1][1]; tr.style.cursor = "pointer"; tr.title = `Open ${t}`; tr.onclick = () => { showPage("stock"); selectStock(t); }; });
+    const names = ["Rank", "Ticker", "Name", "Decile", "Score", ...RANK_BY.map((m) => (Object.keys(F[m.metric].periods).length > 1 ? `${m.metric} (${m.period})` : m.metric))];
+    const tips = { Score: "Sum of the 1–100 scores of all measures. Higher = better on more measures.", Decile: "1 = the best tenth of the list, 10 = the worst tenth." };
+    RANK_BY.forEach((m, i) => { tips[names[5 + i]] = F[m.metric].help; });
+    // Raw values (sortable), formatted only when shown. Click a column name to sort; again to reverse.
+    const raw = order.map((i, k) => { const r = table[i]; return [k + 1, r.ticker, r.name, Math.floor(k / order.length * 10) + 1, total[i], ...RANK_BY.map((m) => r[colOf(m)])]; });
+    const { col, dir } = RANK_SORT.col < names.length ? RANK_SORT : (RANK_SORT = { col: 0, dir: 1 });
+    const key = (v) => (isNum(v) ? v : typeof v === "string" ? v.toLowerCase() : null);
+    raw.sort((x, y) => { const a = key(x[col]), b = key(y[col]); return a === b ? 0 : a === null ? 1 : b === null ? -1 : (a < b ? -dir : dir); });
+    const show = (v, j) => (j < 4 ? v : j === 4 ? nf(0).format(v) : !isNum(v) ? "" : F[RANK_BY[j - 5].metric].percent ? nf(1).format(v * 100) + "%" : nf(2).format(v));
+    const head = names.map((n, j) => (j === col ? `${n} ${dir > 0 ? "▲" : "▼"}` : n));
+    const helps = Object.fromEntries(head.map((h, j) => [h, tips[names[j]] ? `${tips[names[j]]} Click to sort.` : "Click to sort."]));
+    $("#rankCount").textContent = RANK_BY.length ? `${order.length} stocks ranked on ${RANK_BY.length} measure${RANK_BY.length > 1 ? "s" : ""}. Click a column name to sort, a row to open the stock.` : "Add at least one measure.";
+    $("#rankTable").innerHTML = RANK_BY.length ? dataTable(head, raw.map((r) => r.map(show)), helps) : "";
+    $("#rankTable").querySelectorAll("th").forEach((th, j) => { th.style.cursor = "pointer"; th.onclick = () => { RANK_SORT = { col: j, dir: j === col ? -dir : 1 }; apply(); }; });
+    $("#rankTable").querySelectorAll("tr").forEach((tr, i) => { if (i === 0) return; const t = raw[i - 1][1]; tr.style.cursor = "pointer"; tr.title = `Open ${t}`; tr.onclick = () => { showPage("stock"); selectStock(t); }; });
   };
   $("#addRank").onclick = () => { RANK_BY.push({ metric: "ROIC", period: "5y" }); draw(); apply(); };
   $("#resetRank").onclick = () => { RANK_BY = null; renderRanking(); };
